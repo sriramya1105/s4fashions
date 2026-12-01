@@ -188,36 +188,89 @@
   .actor-left { display: flex; align-items: center; gap: 10px; font-weight: 700; }
   .actor-payload { font-family: var(--font-mono); font-size: 11px; background: var(--bg-card); padding: 3px 8px; border-radius: 4px; color: var(--text); border: 1px solid var(--border); }
 
-  /* Diagram Stage */
-  .diagram-stage {
+  /* Live Journey Stage (Website -> Packet Highway -> Server -> DB) */
+  .journey-stage {
     background: var(--bg-card); border: 1px solid var(--border); border-radius: 10px;
     padding: 14px; box-shadow: var(--shadow);
     background-image: radial-gradient(var(--border) 1px, transparent 1px);
     background-size: 18px 18px;
   }
-  .diagram-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
-  .legend {
-    display: flex; gap: 12px; font-size: 11px; color: var(--text-muted);
-    background: var(--bg-panel); padding: 4px 10px; border-radius: 6px; border: 1px solid var(--border);
+  .journey-grid {
+    display: grid;
+    grid-template-columns: 230px 1fr 220px;
+    gap: 10px;
+    align-items: center;
+    margin-top: 8px;
   }
-  .legend-item { display: flex; align-items: center; gap: 5px; }
-  .controls { display: flex; gap: 6px; }
-  .btn-ctrl {
-    background: var(--bg-panel); border: 1px solid var(--border); color: var(--text);
-    padding: 4px 10px; border-radius: 6px; font-size: 11.5px; font-weight: 600; cursor: pointer;
+  .mini-browser {
+    background: var(--bg-panel); border: 1.5px solid var(--border); border-radius: 8px;
+    overflow: hidden; box-shadow: var(--shadow);
   }
-  .btn-ctrl:hover { border-color: var(--accent); }
+  .mini-browser-bar {
+    background: var(--bg-code); padding: 5px 8px; font-size: 10px; font-family: var(--font-mono);
+    border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 5px; color: var(--text-muted);
+  }
+  .mini-browser-body { padding: 10px; font-size: 11px; }
+  .mini-input {
+    width: 100%; padding: 5px 7px; border-radius: 4px; border: 1px solid var(--border);
+    background: var(--bg-card); color: var(--text); font-family: var(--font-mono); font-size: 10.5px;
+    margin: 5px 0;
+  }
+  .mini-btn {
+    width: 100%; padding: 5px; border-radius: 4px; border: none;
+    background: var(--accent); color: #fff; font-size: 11px; font-weight: 600; cursor: pointer;
+  }
+  .mini-resp {
+    margin-top: 7px; padding: 6px; border-radius: 4px; font-family: var(--font-mono);
+    font-size: 10px; min-height: 36px; border: 1px solid var(--border); background: var(--bg-card);
+    opacity: 0; transform: translateY(4px); transition: all 0.3s;
+  }
+  .mini-resp.show { opacity: 1; transform: translateY(0); }
+  .mini-resp.ok { border-color: var(--green); background: var(--green-soft); color: var(--green); }
+  .mini-resp.err { border-color: var(--red); background: var(--red-soft); color: var(--red); }
 
-  svg.arch-svg { width: 100%; height: 185px; overflow: visible; }
-  .node-box { fill: var(--bg-panel); stroke: var(--border); stroke-width: 1.5; rx: 8; transition: all 0.25s; }
-  .node-box.active { stroke: var(--accent); stroke-width: 2.5; fill: var(--accent-soft); }
-  .node-box.blocked { stroke: var(--red); stroke-width: 2.5; fill: var(--red-soft); }
-  .node-box.passed { stroke: var(--green); stroke-width: 2.5; fill: var(--green-soft); }
-  .node-title { font-size: 10.5px; font-weight: 700; fill: var(--text); }
-  .node-sub { font-size: 9px; fill: var(--text-muted); font-family: var(--font-mono); }
-  .edge-line { stroke: var(--border); stroke-width: 2; fill: none; }
-  .edge-line.active-ok { stroke: var(--green); stroke-dasharray: 5 5; animation: dashFlow 0.8s linear infinite; }
-  .edge-line.active-err { stroke: var(--red); stroke-dasharray: 5 5; animation: dashFlow 0.8s linear infinite; }
+  .highway {
+    position: relative; height: 120px; display: flex; flex-direction: column; justify-content: space-around;
+  }
+  .lane {
+    position: relative; height: 34px; border-bottom: 2px dashed var(--border);
+    display: flex; align-items: center;
+  }
+  .lane-label {
+    font-size: 9.5px; font-family: var(--font-mono); color: var(--text-muted);
+    position: absolute; top: -2px; left: 4px;
+  }
+  .packet {
+    position: absolute; left: 0; padding: 3px 8px; border-radius: 999px;
+    font-size: 10px; font-weight: 700; font-family: var(--font-mono); color: #fff;
+    white-space: nowrap; opacity: 0; pointer-events: none;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+  }
+  @keyframes sendPacket {
+    0% { left: 0%; opacity: 0; transform: scale(0.8); }
+    15% { opacity: 1; transform: scale(1); }
+    85% { left: 72%; opacity: 1; transform: scale(1); }
+    100% { left: 80%; opacity: 0; transform: scale(0.85); }
+  }
+  @keyframes returnPacket {
+    0% { left: 78%; opacity: 0; transform: scale(0.8); }
+    15% { opacity: 1; transform: scale(1); }
+    85% { left: 6%; opacity: 1; transform: scale(1); }
+    100% { left: 0%; opacity: 0; transform: scale(0.85); }
+  }
+  .packet.sending { animation: sendPacket 1.4s ease-in-out forwards; }
+  .packet.returning { animation: returnPacket 1.4s ease-in-out forwards; }
+
+  .server-stack {
+    display: flex; flex-direction: column; gap: 6px;
+  }
+  .server-box {
+    padding: 8px 10px; border-radius: 7px; border: 1.5px solid var(--border);
+    background: var(--bg-panel); font-size: 11px; transition: all 0.3s;
+  }
+  .server-box.active { border-color: var(--accent); background: var(--accent-soft); transform: scale(1.02); }
+  .server-box.blocked { border-color: var(--red); background: var(--red-soft); color: var(--red); transform: scale(1.03); }
+  .server-box.passed { border-color: var(--green); background: var(--green-soft); color: var(--green); }
 
   .timeline {
     display: flex; align-items: center; gap: 6px; margin-top: 8px;
@@ -371,58 +424,58 @@
       <span class="actor-payload" id="actorPayload">GET /api/v1/products</span>
     </div>
 
-    <!-- Architecture Diagram -->
-    <div class="diagram-stage">
-      <div class="diagram-top">
-        <div class="legend">
-          <span class="legend-item"><span class="dot" style="background:var(--green)"></span> Allowed / Secure</span>
-          <span class="legend-item"><span class="dot" style="background:var(--red)"></span> Attacker Blocked</span>
-          <span class="legend-item"><span class="dot" style="background:var(--accent)"></span> Active Layer</span>
+    <!-- Live Client-to-Server Journey -->
+    <div class="journey-stage">
+      <div class="diagram-top" style="display:flex;justify-content:space-between;align-items:center;">
+        <div class="legend" style="display:flex;gap:12px;font-size:11px;color:var(--text-muted);">
+          <span class="legend-item"><span class="dot" style="background:var(--accent)"></span> Request Packet</span>
+          <span class="legend-item"><span class="dot" style="background:var(--green)"></span> Allowed (200 OK)</span>
+          <span class="legend-item"><span class="dot" style="background:var(--red)"></span> Blocked (401/403/422/429)</span>
         </div>
-        <div class="controls">
-          <button class="btn-ctrl" onclick="replayStep()">↻ Replay</button>
-          <button class="btn-ctrl" onclick="toggleAutoPlay()" id="playBtn">▶ Auto</button>
+        <div class="controls" style="display:flex;gap:6px;">
+          <button class="btn-icon" onclick="runJourneyAnimation()">↻ Replay Journey</button>
+          <button class="btn-icon" onclick="toggleAutoPlay()" id="playBtn">▶ Auto</button>
         </div>
       </div>
 
-      <svg class="arch-svg" viewBox="0 0 820 175">
-        <path id="edge-0-1" class="edge-line" d="M 105 88 L 145 88" />
-        <path id="edge-1-2" class="edge-line" d="M 255 88 L 295 88" />
-        <path id="edge-2-3" class="edge-line" d="M 405 88 L 445 88" />
-        <path id="edge-3-4" class="edge-line" d="M 555 88 L 595 88" />
-        <path id="edge-4-5" class="edge-line" d="M 705 88 L 735 88" />
+      <div class="journey-grid">
+        <!-- Mini Website UI -->
+        <div class="mini-browser">
+          <div class="mini-browser-bar">
+            <span>🔒</span><span id="browserUrl">s4fashions.vercel.app</span>
+          </div>
+          <div class="mini-browser-body">
+            <div style="font-weight:700;margin-bottom:3px;" id="browserActionTitle">Website Input</div>
+            <input type="text" class="mini-input" id="browserInput" readonly value="">
+            <button class="mini-btn" onclick="runJourneyAnimation()" id="browserBtn">Send Request →</button>
+            <div class="mini-resp" id="browserResp">Waiting...</div>
+          </div>
+        </div>
 
-        <g transform="translate(5, 53)">
-          <rect id="node-0" class="node-box" width="100" height="70" />
-          <text x="50" y="30" text-anchor="middle" class="node-title" id="title-0">Actor</text>
-          <text x="50" y="48" text-anchor="middle" class="node-sub" id="sub-0">User / Attacker</text>
-        </g>
-        <g transform="translate(145, 53)">
-          <rect id="node-1" class="node-box" width="110" height="70" />
-          <text x="55" y="30" text-anchor="middle" class="node-title">Vercel CDN</text>
-          <text x="55" y="48" text-anchor="middle" class="node-sub">Home / Admin UI</text>
-        </g>
-        <g transform="translate(295, 53)">
-          <rect id="node-2" class="node-box" width="110" height="70" />
-          <text x="55" y="30" text-anchor="middle" class="node-title">Rate Limiter</text>
-          <text x="55" y="48" text-anchor="middle" class="node-sub">SlowAPI 5/min</text>
-        </g>
-        <g transform="translate(445, 53)">
-          <rect id="node-3" class="node-box" width="110" height="70" />
-          <text x="55" y="30" text-anchor="middle" class="node-title">JWT & RBAC</text>
-          <text x="55" y="48" text-anchor="middle" class="node-sub">HS256 + Role</text>
-        </g>
-        <g transform="translate(595, 53)">
-          <rect id="node-4" class="node-box" width="110" height="70" />
-          <text x="55" y="30" text-anchor="middle" class="node-title">Pydantic / ORM</text>
-          <text x="55" y="48" text-anchor="middle" class="node-sub">DTO + SQLAlchemy</text>
-        </g>
-        <g transform="translate(735, 53)">
-          <rect id="node-5" class="node-box" width="80" height="70" />
-          <text x="40" y="30" text-anchor="middle" class="node-title">Neon DB</text>
-          <text x="40" y="48" text-anchor="middle" class="node-sub">PostgreSQL</text>
-        </g>
-      </svg>
+        <!-- Animated Packet Highway -->
+        <div class="highway">
+          <div class="lane">
+            <span class="lane-label">1. Request → FastAPI Server</span>
+            <div class="packet" id="reqPacket" style="background:var(--accent);">REQ</div>
+          </div>
+          <div class="lane">
+            <span class="lane-label">2. Response ← Back to Website</span>
+            <div class="packet" id="resPacket" style="background:var(--green);">RES</div>
+          </div>
+        </div>
+
+        <!-- Server & DB Stack -->
+        <div class="server-stack">
+          <div class="server-box" id="srvGuard">
+            <div style="font-weight:700;" id="srvGuardTitle">🛡️ Security Guard</div>
+            <div style="font-size:10px;color:var(--text-muted);" id="srvGuardSub">FastAPI Middleware</div>
+          </div>
+          <div class="server-box" id="srvDb">
+            <div style="font-weight:700;">🗄️ Neon PostgreSQL</div>
+            <div style="font-size:10px;color:var(--text-muted);" id="srvDbSub">AWS us-east-1</div>
+          </div>
+        </div>
+      </div>
 
       <div class="timeline" id="stepTimeline"></div>
     </div>
@@ -814,20 +867,15 @@ function loadLesson(mi, li, si) {
   document.getElementById("evidenceImg").src = step.img;
   document.getElementById("evidenceTitle").textContent = step.imgTitle + " (Click to zoom)";
 
-  // SVG Nodes & Edges
-  for (let i = 0; i < 6; i++) {
-    const n = document.getElementById(`node-${i}`);
-    n.setAttribute("class", "node-box");
-    if (step.blockedNode === i) n.classList.add("blocked");
-    else if (step.activeNodes.includes(i)) n.classList.add(step.ok ? "passed" : "active");
-  }
-  for (let i = 0; i < 5; i++) {
-    const e = document.getElementById(`edge-${i}-${i+1}`);
-    e.setAttribute("class", "edge-line");
-    if (step.activeNodes.includes(i) && (step.activeNodes.includes(i+1) || step.blockedNode === i+1)) {
-      e.classList.add(step.ok ? "active-ok" : "active-err");
-    }
-  }
+  // Setup & run Live Client-to-Server Journey Animation
+  document.getElementById("browserUrl").textContent = "s4fashions.vercel.app";
+  document.getElementById("browserActionTitle").textContent = step.actorType === "attacker" ? "🚨 Attacker Input" : "🛡️ User Input";
+  document.getElementById("browserInput").value = step.payload;
+  document.getElementById("srvGuardTitle").textContent = step.ok ? "🛡️ Security Guard: PASS" : "🛑 Security Guard: BLOCKED";
+  document.getElementById("srvGuardSub").textContent = step.goodFile;
+  document.getElementById("srvDbSub").textContent = step.ok ? "Query Executed Safely" : "Protected (No DB Touch)";
+
+  runJourneyAnimation();
 
   // Timeline
   const tl = document.getElementById("stepTimeline");
@@ -860,7 +908,49 @@ function prevStep() {
     loadLesson(curModIdx - 1, prevM.lessons.length - 1, prevL.steps.length - 1);
   }
 }
-function replayStep() { loadLesson(curModIdx, curLesIdx, curStepIdx); }
+let journeyTimeouts = [];
+function runJourneyAnimation() {
+  journeyTimeouts.forEach(t => clearTimeout(t));
+  journeyTimeouts = [];
+
+  const step = MODULES[curModIdx].lessons[curLesIdx].steps[curStepIdx];
+  const reqP = document.getElementById("reqPacket");
+  const resP = document.getElementById("resPacket");
+  const guard = document.getElementById("srvGuard");
+  const db = document.getElementById("srvDb");
+  const resp = document.getElementById("browserResp");
+
+  reqP.className = "packet";
+  resP.className = "packet";
+  guard.className = "server-box";
+  db.className = "server-box";
+  resp.className = "mini-resp";
+  resp.textContent = "Sending request...";
+
+  reqP.textContent = step.actorType === "attacker" ? "🚨 ATTACK" : "📦 REQ";
+  reqP.style.background = step.actorType === "attacker" ? "var(--red)" : "var(--accent)";
+  resP.textContent = step.status;
+  resP.style.background = step.ok ? "var(--green)" : "var(--red)";
+
+  void reqP.offsetWidth;
+  reqP.classList.add("sending");
+
+  journeyTimeouts.push(setTimeout(() => {
+    guard.classList.add(step.ok ? "passed" : "blocked");
+    if (step.ok) db.classList.add("passed");
+  }, 1100));
+
+  journeyTimeouts.push(setTimeout(() => {
+    void resP.offsetWidth;
+    resP.classList.add("returning");
+  }, 1450));
+
+  journeyTimeouts.push(setTimeout(() => {
+    resp.classList.add("show", step.ok ? "ok" : "err");
+    resp.textContent = `${step.status} · ${step.ok ? "Allowed safely" : "Blocked by " + step.goodFile}`;
+  }, 2600));
+}
+function replayStep() { runJourneyAnimation(); }
 function toggleAutoPlay() {
   const btn = document.getElementById("playBtn");
   if (autoTimer) { clearInterval(autoTimer); autoTimer = null; btn.textContent = "▶ Auto"; }
