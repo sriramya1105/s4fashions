@@ -291,8 +291,14 @@
     display: flex; justify-content: space-between; align-items: center;
     margin-bottom: 8px; font-size: 11.5px; font-weight: 700; color: var(--text-muted);
   }
+  .evidence-grid {
+    display: grid; grid-template-columns: 1fr; gap: 10px;
+  }
+  .evidence-grid.dual {
+    grid-template-columns: 1fr 1fr;
+  }
   .evidence-img {
-    width: 100%; max-height: 250px; object-fit: contain; border-radius: 6px;
+    width: 100%; max-height: 240px; object-fit: contain; border-radius: 6px;
     border: 1px solid var(--border); cursor: zoom-in; background: #fff;
   }
 
@@ -486,7 +492,10 @@
         <span id="evidenceTitle">Live Verification Screenshot (Click to zoom)</span>
         <span style="color:var(--green);">✔ Verified Output</span>
       </div>
-      <img id="evidenceImg" class="evidence-img" src="" alt="Verification Screenshot" onclick="openLightbox(this.src)">
+      <div class="evidence-grid" id="evidenceGrid">
+        <img id="evidenceImg" class="evidence-img" src="" alt="Verification Screenshot" onclick="openLightbox(this.src)">
+        <img id="evidenceImg2" class="evidence-img" src="" alt="Verified Secure Output" onclick="openLightbox(this.src)" style="display:none;">
+      </div>
     </div>
   </main>
 
@@ -608,7 +617,7 @@ const MODULES = [
             text: "An unauthenticated attacker tries to fetch customer Order #1 directly. FastAPI's OAuth2PasswordBearer dependency intercepts the request and rejects it with 401 Unauthorized.",
             callout: "Zero database queries are executed for unauthenticated requests.",
             status: "401 Unauthorized", ok: false, activeNodes: [0,1,2], blockedNode: 3,
-            img: "/showcase/assets/fig1_1_hd.png", imgTitle: "Figure 1.1: Missing Token Blocked (401 Unauthorized)",
+            img: "/showcase/assets/fig1_1_hd.png", img2: "/showcase/assets/fig1_3_hd.png", imgTitle: "Figure 1.1 (401 Blocked) vs Figure 1.3 (200 OK with JWT)",
             bad: "@router.get('/orders/{id}')\ndef get_order(id: int): return db.query(Order).get(id)",
             goodFile: "app/core/security.py",
             good: "current_user: User = Depends(get_current_active_user)",
@@ -638,7 +647,7 @@ const MODULES = [
             text: "A logged-in customer tries to delete a product from the catalog. The require_admin guard checks current_user.role != UserRole.ADMIN and blocks it with 403 Forbidden.",
             callout: "Vertical privilege escalation is stopped at the dependency layer.",
             status: "403 Forbidden", ok: false, activeNodes: [0,1,2], blockedNode: 3,
-            img: "/showcase/assets/fig2_1_hd.png", imgTitle: "Figure 2.1: Customer Blocked on Admin Endpoint (403 Forbidden)",
+            img: "/showcase/assets/fig2_1_hd.png", img2: "/showcase/assets/fig2_3_hd.png", imgTitle: "Figure 2.1 (Customer 403) vs Figure 2.3 (ramya_admin 200 OK)",
             bad: "@router.delete('/admin/products/{id}')\ndef del_prod(user=Depends(get_current_user)): ...",
             goodFile: "app/core/security.py",
             good: "def require_admin(user=Depends(get_current_active_user)):\n  if user.role != UserRole.ADMIN: raise HTTPException(403)",
@@ -863,8 +872,19 @@ function loadLesson(mi, li, si) {
   document.getElementById("goodCode").textContent = step.good;
   document.getElementById("codeExplain").textContent = step.explain;
 
-  // Screenshot
-  document.getElementById("evidenceImg").src = step.img;
+  // Screenshot(s)
+  const grid = document.getElementById("evidenceGrid");
+  const img1 = document.getElementById("evidenceImg");
+  const img2 = document.getElementById("evidenceImg2");
+  img1.src = step.img;
+  if (step.img2) {
+    img2.src = step.img2;
+    img2.style.display = "block";
+    grid.classList.add("dual");
+  } else {
+    img2.style.display = "none";
+    grid.classList.remove("dual");
+  }
   document.getElementById("evidenceTitle").textContent = step.imgTitle + " (Click to zoom)";
 
   // Setup & run Live Client-to-Server Journey Animation
