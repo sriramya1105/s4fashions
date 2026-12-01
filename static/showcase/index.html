@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>S4 Fashions · Secure REST API Interactive Showcase</title>
+<title>S4 Fashions · Interactive Architecture & Security Showcase</title>
 <style>
   :root {
     --bg: #f7f4ed;
@@ -21,9 +21,7 @@
     --red-soft: #fdecea;
     --amber: #b45309;
     --amber-soft: #fef3c7;
-    --purple: #6d28d9;
-    --purple-soft: #f3e8ff;
-    --shadow: 0 2px 8px rgba(31, 30, 27, 0.06);
+    --shadow: 0 2px 10px rgba(31, 30, 27, 0.07);
     --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     --font-mono: "Cascadia Code", "Fira Code", Consolas, monospace;
   }
@@ -44,9 +42,7 @@
     --red-soft: #450a0a;
     --amber: #fbbf24;
     --amber-soft: #451a03;
-    --purple: #c084fc;
-    --purple-soft: #3b0764;
-    --shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+    --shadow: 0 2px 14px rgba(0, 0, 0, 0.4);
   }
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -61,7 +57,31 @@
     font-size: 13px;
   }
 
-  /* Top Header */
+  /* Animations */
+  @keyframes slideInLeft {
+    from { opacity: 0; transform: translateX(-22px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+  @keyframes slideInRight {
+    from { opacity: 0; transform: translateX(22px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+  @keyframes popIn {
+    from { opacity: 0; transform: scale(0.95); }
+    to { opacity: 1; transform: scale(1); }
+  }
+  @keyframes pulseRed {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(180, 35, 24, 0.35); }
+    50% { box-shadow: 0 0 0 8px rgba(180, 35, 24, 0); }
+  }
+  @keyframes dashFlow {
+    to { stroke-dashoffset: -20; }
+  }
+  .anim-left { animation: slideInLeft 0.35s ease-out both; }
+  .anim-right { animation: slideInRight 0.35s ease-out both; }
+  .anim-pop { animation: popIn 0.3s ease-out both; }
+
+  /* Header */
   header {
     height: 50px;
     background: var(--bg-panel);
@@ -72,86 +92,37 @@
     padding: 0 16px;
     flex-shrink: 0;
   }
-  .brand {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    font-weight: 700;
-    font-size: 14px;
-    letter-spacing: -0.2px;
-  }
-  .brand-badge {
-    background: var(--accent);
-    color: #fff;
-    font-size: 10px;
-    padding: 2px 7px;
-    border-radius: 4px;
-    font-weight: 600;
-  }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 14px; }
+  .brand-badge { background: var(--accent); color: #fff; font-size: 10px; padding: 2px 7px; border-radius: 4px; }
   .nav-tabs {
-    display: flex;
-    gap: 4px;
-    background: var(--bg-code);
-    padding: 3px;
-    border-radius: 7px;
-    border: 1px solid var(--border);
+    display: flex; gap: 4px; background: var(--bg-code); padding: 3px;
+    border-radius: 7px; border: 1px solid var(--border);
   }
   .nav-tab {
-    padding: 4px 12px;
-    border-radius: 5px;
-    border: none;
-    background: transparent;
-    color: var(--text-muted);
-    font-size: 12px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: all 0.15s;
+    padding: 4px 12px; border-radius: 5px; border: none; background: transparent;
+    color: var(--text-muted); font-size: 12px; font-weight: 600; cursor: pointer;
   }
-  .nav-tab.active {
-    background: var(--bg-card);
-    color: var(--text);
-    box-shadow: var(--shadow);
-  }
-  .header-right {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
+  .nav-tab.active { background: var(--bg-card); color: var(--text); box-shadow: var(--shadow); }
+  .header-right { display: flex; align-items: center; gap: 8px; }
   .btn-icon {
-    background: var(--bg-card);
-    border: 1px solid var(--border);
-    color: var(--text);
-    padding: 5px 10px;
-    border-radius: 6px;
-    font-size: 12px;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    gap: 6px;
+    background: var(--bg-card); border: 1px solid var(--border); color: var(--text);
+    padding: 5px 10px; border-radius: 6px; font-size: 12px; cursor: pointer;
+    display: flex; align-items: center; gap: 6px;
   }
   .btn-icon:hover { border-color: var(--accent); }
   .kbd {
-    font-family: var(--font-mono);
-    font-size: 10px;
-    background: var(--bg-code);
-    padding: 1px 5px;
-    border-radius: 3px;
-    border: 1px solid var(--border);
-    color: var(--text-muted);
+    font-family: var(--font-mono); font-size: 10px; background: var(--bg-code);
+    padding: 1px 5px; border-radius: 3px; border: 1px solid var(--border); color: var(--text-muted);
   }
   .team-pill {
-    font-size: 11px;
-    color: var(--text-muted);
-    background: var(--bg-code);
-    padding: 4px 10px;
-    border-radius: 999px;
-    border: 1px solid var(--border);
+    font-size: 11px; color: var(--text-muted); background: var(--bg-code);
+    padding: 4px 10px; border-radius: 999px; border: 1px solid var(--border);
   }
 
   /* 3-Column Workspace */
   .workspace {
     display: grid;
-    grid-template-columns: 270px 1fr 340px;
+    grid-template-columns: 265px 1fr 370px;
     flex: 1;
     overflow: hidden;
   }
@@ -160,480 +131,181 @@
   .sidebar {
     background: var(--bg-panel);
     border-right: 1px solid var(--border);
-    display: flex;
-    flex-direction: column;
-    overflow: hidden;
+    display: flex; flex-direction: column; overflow: hidden;
   }
   .sidebar-header {
-    padding: 12px 14px;
-    border-bottom: 1px solid var(--border);
-    font-size: 11px;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.6px;
-    color: var(--text-muted);
-    display: flex;
-    justify-content: space-between;
+    padding: 12px 14px; border-bottom: 1px solid var(--border);
+    font-size: 11px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.6px; color: var(--text-muted); display: flex; justify-content: space-between;
   }
-  .module-list {
-    flex: 1;
-    overflow-y: auto;
-    padding: 8px;
-  }
-  .module {
-    margin-bottom: 8px;
-  }
+  .module-list { flex: 1; overflow-y: auto; padding: 8px; }
+  .module { margin-bottom: 10px; }
   .module-title {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 6px 8px;
-    font-size: 11px;
-    font-weight: 700;
-    color: var(--text-muted);
-    cursor: pointer;
-    border-radius: 5px;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 6px 8px; font-size: 11px; font-weight: 700; color: var(--text-muted);
+    cursor: pointer; border-radius: 5px;
   }
-  .module-title:hover { background: var(--bg-code); }
-  .dot {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    display: inline-block;
-    margin-right: 6px;
-  }
+  .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; margin-right: 6px; }
   .lesson-item {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 7px 10px 7px 22px;
-    border-radius: 6px;
-    cursor: pointer;
-    font-size: 12.5px;
-    color: var(--text);
-    margin-top: 2px;
-    transition: background 0.12s;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 7px 10px 7px 20px; border-radius: 6px; cursor: pointer;
+    font-size: 12.5px; color: var(--text); margin-top: 2px;
   }
   .lesson-item:hover { background: var(--bg-code); }
-  .lesson-item.active {
-    background: var(--accent-soft);
-    color: var(--accent);
-    font-weight: 600;
-  }
-  .lesson-check {
-    font-size: 11px;
-    color: var(--green);
-    font-weight: 700;
-  }
-  .progress-footer {
-    padding: 12px 14px;
-    border-top: 1px solid var(--border);
-    background: var(--bg-panel);
-  }
-  .progress-label {
-    display: flex;
-    justify-content: space-between;
-    font-size: 11px;
-    font-weight: 600;
-    margin-bottom: 6px;
-  }
-  .progress-bar {
-    height: 6px;
-    background: var(--bg-code);
-    border-radius: 999px;
-    overflow: hidden;
-  }
-  .progress-fill {
-    height: 100%;
-    background: var(--green);
-    width: 0%;
-    transition: width 0.3s ease;
-  }
+  .lesson-item.active { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+  .lesson-check { font-size: 11px; color: var(--green); font-weight: 700; }
+  .progress-footer { padding: 12px 14px; border-top: 1px solid var(--border); }
+  .progress-label { display: flex; justify-content: space-between; font-size: 11px; font-weight: 600; margin-bottom: 6px; }
+  .progress-bar { height: 6px; background: var(--bg-code); border-radius: 999px; overflow: hidden; }
+  .progress-fill { height: 100%; background: var(--green); width: 0%; transition: width 0.3s ease; }
 
   /* Center Canvas */
   .canvas-area {
-    display: flex;
-    flex-direction: column;
-    overflow-y: auto;
-    padding: 18px 22px;
-    gap: 14px;
+    display: flex; flex-direction: column; overflow-y: auto;
+    padding: 16px 20px; gap: 12px;
   }
-  .lesson-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    gap: 12px;
-  }
-  .breadcrumb {
-    font-size: 11px;
-    font-weight: 700;
-    color: var(--accent);
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-    margin-bottom: 4px;
-  }
-  .lesson-title {
-    font-size: 20px;
-    font-weight: 700;
-    letter-spacing: -0.3px;
-  }
-  .lesson-desc {
-    color: var(--text-muted);
-    font-size: 12.5px;
-    margin-top: 3px;
-  }
-  .pills {
-    display: flex;
-    gap: 6px;
-    flex-shrink: 0;
-  }
-  .pill {
-    font-size: 11px;
-    font-weight: 600;
-    padding: 3px 9px;
-    border-radius: 999px;
-    border: 1px solid var(--border);
-    background: var(--bg-card);
-  }
-  .pill.pass {
-    background: var(--green-soft);
-    color: var(--green);
-    border-color: transparent;
-  }
+  .lesson-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+  .breadcrumb { font-size: 11px; font-weight: 700; color: var(--accent); text-transform: uppercase; letter-spacing: 0.5px; }
+  .lesson-title { font-size: 19px; font-weight: 700; letter-spacing: -0.3px; margin-top: 2px; }
+  .lesson-desc { color: var(--text-muted); font-size: 12.5px; margin-top: 2px; }
+  .pills { display: flex; gap: 6px; flex-shrink: 0; }
+  .pill { font-size: 11px; font-weight: 600; padding: 3px 9px; border-radius: 999px; border: 1px solid var(--border); background: var(--bg-card); }
+  .pill.pass { background: var(--green-soft); color: var(--green); border-color: transparent; }
 
-  /* Metric Cards */
-  .metrics-row {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 10px;
+  /* Actor Banner (Attacker vs User Outline) */
+  .actor-banner {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 10px 14px; border-radius: 8px; font-size: 12.5px;
+    border: 2px dashed var(--border); background: var(--bg-card);
   }
-  .metric-card {
-    background: var(--bg-card);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 10px 12px;
-    box-shadow: var(--shadow);
+  .actor-banner.attacker {
+    border-color: var(--red); background: var(--red-soft); color: var(--red);
+    animation: pulseRed 2s infinite;
   }
-  .metric-label {
-    font-size: 10.5px;
-    color: var(--text-muted);
-    text-transform: uppercase;
-    font-weight: 600;
+  .actor-banner.user {
+    border-color: var(--green); background: var(--green-soft); color: var(--green);
   }
-  .metric-val {
-    font-size: 14px;
-    font-weight: 700;
-    margin-top: 3px;
-    font-family: var(--font-mono);
-  }
-  .metric-val.ok { color: var(--green); }
-  .metric-val.err { color: var(--red); }
+  .actor-left { display: flex; align-items: center; gap: 10px; font-weight: 700; }
+  .actor-payload { font-family: var(--font-mono); font-size: 11px; background: var(--bg-card); padding: 3px 8px; border-radius: 4px; color: var(--text); border: 1px solid var(--border); }
 
   /* Diagram Stage */
   .diagram-stage {
-    background: var(--bg-card);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 16px;
-    box-shadow: var(--shadow);
-    position: relative;
-    min-height: 310px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
+    background: var(--bg-card); border: 1px solid var(--border); border-radius: 10px;
+    padding: 14px; box-shadow: var(--shadow);
     background-image: radial-gradient(var(--border) 1px, transparent 1px);
     background-size: 18px 18px;
   }
-  .diagram-top {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-  }
+  .diagram-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
   .legend {
-    display: flex;
-    gap: 12px;
-    font-size: 11px;
-    color: var(--text-muted);
-    background: var(--bg-panel);
-    padding: 4px 10px;
-    border-radius: 6px;
-    border: 1px solid var(--border);
+    display: flex; gap: 12px; font-size: 11px; color: var(--text-muted);
+    background: var(--bg-panel); padding: 4px 10px; border-radius: 6px; border: 1px solid var(--border);
   }
   .legend-item { display: flex; align-items: center; gap: 5px; }
   .controls { display: flex; gap: 6px; }
   .btn-ctrl {
-    background: var(--bg-panel);
-    border: 1px solid var(--border);
-    color: var(--text);
-    padding: 4px 10px;
-    border-radius: 6px;
-    font-size: 11.5px;
-    font-weight: 600;
-    cursor: pointer;
+    background: var(--bg-panel); border: 1px solid var(--border); color: var(--text);
+    padding: 4px 10px; border-radius: 6px; font-size: 11.5px; font-weight: 600; cursor: pointer;
   }
   .btn-ctrl:hover { border-color: var(--accent); }
 
-  svg.arch-svg {
-    width: 100%;
-    height: 220px;
-    overflow: visible;
-  }
-  .node-box {
-    fill: var(--bg-panel);
-    stroke: var(--border);
-    stroke-width: 1.5;
-    rx: 8;
-    transition: all 0.25s;
-  }
-  .node-box.active {
-    stroke: var(--accent);
-    stroke-width: 2.5;
-    fill: var(--accent-soft);
-  }
-  .node-box.blocked {
-    stroke: var(--red);
-    stroke-width: 2.5;
-    fill: var(--red-soft);
-  }
-  .node-box.passed {
-    stroke: var(--green);
-    stroke-width: 2.5;
-    fill: var(--green-soft);
-  }
-  .node-title {
-    font-size: 11px;
-    font-weight: 700;
-    fill: var(--text);
-    font-family: var(--font-sans);
-  }
-  .node-sub {
-    font-size: 9.5px;
-    fill: var(--text-muted);
-    font-family: var(--font-mono);
-  }
-  .edge-line {
-    stroke: var(--border);
-    stroke-width: 2;
-    fill: none;
-  }
-  .edge-line.active-ok {
-    stroke: var(--green);
-    stroke-dasharray: 5 4;
-    animation: dash 1s linear infinite;
-  }
-  .edge-line.active-err {
-    stroke: var(--red);
-    stroke-dasharray: 5 4;
-    animation: dash 1s linear infinite;
-  }
-  @keyframes dash {
-    to { stroke-dashoffset: -18; }
-  }
+  svg.arch-svg { width: 100%; height: 185px; overflow: visible; }
+  .node-box { fill: var(--bg-panel); stroke: var(--border); stroke-width: 1.5; rx: 8; transition: all 0.25s; }
+  .node-box.active { stroke: var(--accent); stroke-width: 2.5; fill: var(--accent-soft); }
+  .node-box.blocked { stroke: var(--red); stroke-width: 2.5; fill: var(--red-soft); }
+  .node-box.passed { stroke: var(--green); stroke-width: 2.5; fill: var(--green-soft); }
+  .node-title { font-size: 10.5px; font-weight: 700; fill: var(--text); }
+  .node-sub { font-size: 9px; fill: var(--text-muted); font-family: var(--font-mono); }
+  .edge-line { stroke: var(--border); stroke-width: 2; fill: none; }
+  .edge-line.active-ok { stroke: var(--green); stroke-dasharray: 5 5; animation: dashFlow 0.8s linear infinite; }
+  .edge-line.active-err { stroke: var(--red); stroke-dasharray: 5 5; animation: dashFlow 0.8s linear infinite; }
 
-  /* Timeline */
   .timeline {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    background: var(--bg-panel);
-    padding: 8px 12px;
-    border-radius: 8px;
-    border: 1px solid var(--border);
-    overflow-x: auto;
+    display: flex; align-items: center; gap: 6px; margin-top: 8px;
+    background: var(--bg-panel); padding: 7px 10px; border-radius: 8px; border: 1px solid var(--border);
   }
   .step-dot {
-    padding: 4px 10px;
-    border-radius: 5px;
-    font-size: 11px;
-    font-weight: 600;
-    cursor: pointer;
-    border: 1px solid var(--border);
-    background: var(--bg-card);
-    color: var(--text-muted);
-    white-space: nowrap;
+    padding: 4px 10px; border-radius: 5px; font-size: 11px; font-weight: 600;
+    cursor: pointer; border: 1px solid var(--border); background: var(--bg-card); color: var(--text-muted);
   }
-  .step-dot.active {
-    background: var(--accent);
-    color: #fff;
-    border-color: var(--accent);
+  .step-dot.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+  /* Screenshot Evidence Card */
+  .evidence-card {
+    background: var(--bg-card); border: 1px solid var(--border); border-radius: 10px;
+    padding: 12px; box-shadow: var(--shadow);
+  }
+  .evidence-header {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 8px; font-size: 11.5px; font-weight: 700; color: var(--text-muted);
+  }
+  .evidence-img {
+    width: 100%; max-height: 250px; object-fit: contain; border-radius: 6px;
+    border: 1px solid var(--border); cursor: zoom-in; background: #fff;
   }
 
   /* Right Inspector */
   .inspector {
-    background: var(--bg-panel);
-    border-left: 1px solid var(--border);
-    display: flex;
-    flex-direction: column;
-    overflow-y: auto;
-    padding: 16px;
-    gap: 14px;
+    background: var(--bg-panel); border-left: 1px solid var(--border);
+    display: flex; flex-direction: column; overflow-y: auto; padding: 16px; gap: 12px;
   }
   .step-badge {
-    display: inline-block;
-    font-size: 10.5px;
-    font-weight: 700;
-    padding: 3px 8px;
-    border-radius: 4px;
-    background: var(--accent-soft);
-    color: var(--accent);
-    text-transform: uppercase;
-    letter-spacing: 0.4px;
+    display: inline-block; font-size: 10.5px; font-weight: 700; padding: 3px 8px;
+    border-radius: 4px; background: var(--accent-soft); color: var(--accent); text-transform: uppercase;
   }
-  .inspector h3 {
-    font-size: 15px;
-    margin-top: 6px;
-    margin-bottom: 6px;
-  }
-  .inspector p {
-    font-size: 12.5px;
-    line-height: 1.55;
-    color: var(--text);
-  }
+  .inspector h3 { font-size: 15px; margin-top: 6px; margin-bottom: 5px; }
+  .inspector p { font-size: 12.5px; line-height: 1.5; }
   .callout {
-    background: var(--amber-soft);
-    border-left: 3px solid var(--amber);
-    padding: 10px 12px;
-    border-radius: 0 6px 6px 0;
-    font-size: 12px;
-    line-height: 1.45;
+    background: var(--amber-soft); border-left: 3px solid var(--amber);
+    padding: 9px 11px; border-radius: 0 6px 6px 0; font-size: 12px; line-height: 1.45;
   }
   .code-block {
-    background: var(--bg-code);
-    border: 1px solid var(--border);
-    border-radius: 6px;
-    padding: 10px;
-    font-family: var(--font-mono);
-    font-size: 11px;
-    line-height: 1.45;
-    overflow-x: auto;
-    white-space: pre-wrap;
+    background: var(--bg-code); border: 1px solid var(--border); border-radius: 6px;
+    padding: 9px; font-family: var(--font-mono); font-size: 11px; line-height: 1.45;
+    overflow-x: auto; white-space: pre-wrap;
   }
-  .code-label {
-    font-size: 10px;
-    font-weight: 700;
-    text-transform: uppercase;
-    margin-bottom: 4px;
-    display: block;
-  }
+  .code-label { font-size: 10px; font-weight: 700; text-transform: uppercase; margin-bottom: 3px; display: block; }
   .code-label.bad { color: var(--red); }
   .code-label.good { color: var(--green); }
+  .code-explain { font-size: 11.5px; color: var(--text-muted); margin-top: 4px; line-height: 1.4; }
 
-  .nav-buttons {
-    display: flex;
-    gap: 8px;
-    margin-top: 4px;
-  }
+  .nav-buttons { display: flex; gap: 8px; margin-top: 4px; }
   .btn-nav {
-    flex: 1;
-    padding: 8px;
-    border-radius: 6px;
-    border: 1px solid var(--border);
-    background: var(--bg-card);
-    color: var(--text);
-    font-weight: 600;
-    font-size: 12px;
-    cursor: pointer;
+    flex: 1; padding: 8px; border-radius: 6px; border: 1px solid var(--border);
+    background: var(--bg-card); color: var(--text); font-weight: 600; font-size: 12px; cursor: pointer;
   }
-  .btn-nav.primary {
-    background: var(--accent);
-    color: #fff;
-    border-color: var(--accent);
-  }
+  .btn-nav.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
   .btn-nav:disabled { opacity: 0.45; cursor: not-allowed; }
 
-  .checklist {
-    border-top: 1px solid var(--border);
-    padding-top: 12px;
-  }
-  .checklist h4 {
-    font-size: 11px;
-    text-transform: uppercase;
-    color: var(--text-muted);
-    margin-bottom: 8px;
-  }
-  .check-item {
-    display: flex;
-    align-items: flex-start;
-    gap: 7px;
-    font-size: 12px;
-    margin-bottom: 6px;
-    color: var(--text-muted);
-  }
-  .check-item.done { color: var(--text); }
-
   /* Scorecard View */
-  .scorecard-view {
-    display: none;
-    padding: 20px 26px;
-    overflow-y: auto;
-    flex: 1;
-  }
+  .scorecard-view { display: none; padding: 20px 26px; overflow-y: auto; flex: 1; }
   .scorecard-view.active { display: block; }
   table.score-table {
-    width: 100%;
-    border-collapse: collapse;
-    background: var(--bg-card);
-    border-radius: 8px;
-    overflow: hidden;
-    box-shadow: var(--shadow);
-    margin-top: 14px;
+    width: 100%; border-collapse: collapse; background: var(--bg-card);
+    border-radius: 8px; overflow: hidden; box-shadow: var(--shadow); margin-top: 14px;
   }
   table.score-table th, table.score-table td {
-    padding: 10px 12px;
-    text-align: left;
-    border-bottom: 1px solid var(--border);
-    font-size: 12px;
+    padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--border); font-size: 12px;
   }
-  table.score-table th {
-    background: var(--accent);
-    color: #fff;
-    font-size: 11px;
-    text-transform: uppercase;
-  }
+  table.score-table th { background: var(--accent); color: #fff; font-size: 11px; text-transform: uppercase; }
 
-  /* Search Modal */
+  /* Lightbox & Search Modal */
   .modal-backdrop {
-    display: none;
-    position: fixed;
-    inset: 0;
-    background: rgba(0, 0, 0, 0.45);
-    z-index: 100;
-    align-items: flex-start;
-    justify-content: center;
-    padding-top: 80px;
+    display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.6);
+    z-index: 100; align-items: center; justify-content: center; padding: 24px;
   }
   .modal-backdrop.open { display: flex; }
   .modal {
-    width: 480px;
-    background: var(--bg-card);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    box-shadow: 0 12px 32px rgba(0,0,0,0.25);
-    overflow: hidden;
+    width: 480px; background: var(--bg-card); border: 1px solid var(--border);
+    border-radius: 10px; box-shadow: 0 12px 32px rgba(0,0,0,0.3); overflow: hidden;
   }
   .modal input {
-    width: 100%;
-    padding: 14px 16px;
-    border: none;
-    border-bottom: 1px solid var(--border);
-    background: transparent;
-    color: var(--text);
-    font-size: 14px;
-    outline: none;
+    width: 100%; padding: 14px 16px; border: none; border-bottom: 1px solid var(--border);
+    background: transparent; color: var(--text); font-size: 14px; outline: none;
   }
-  .modal-results {
-    max-height: 300px;
-    overflow-y: auto;
-    padding: 6px;
-  }
-  .modal-item {
-    padding: 8px 12px;
-    border-radius: 6px;
-    cursor: pointer;
-    display: flex;
-    justify-content: space-between;
-  }
+  .modal-results { max-height: 300px; overflow-y: auto; padding: 6px; }
+  .modal-item { padding: 8px 12px; border-radius: 6px; cursor: pointer; display: flex; justify-content: space-between; }
   .modal-item:hover { background: var(--accent-soft); }
+  .lightbox-img { max-width: 92vw; max-height: 88vh; border-radius: 8px; box-shadow: 0 12px 40px rgba(0,0,0,0.5); }
 </style>
 </head>
 <body>
@@ -645,80 +317,66 @@
   </div>
 
   <div class="nav-tabs">
-    <button class="nav-tab active" onclick="switchMode('learn', this)">Learn</button>
+    <button class="nav-tab active" onclick="switchMode('learn', this)">Interactive Walkthrough</button>
     <button class="nav-tab" onclick="switchMode('scorecard', this)">Abuse Scorecard</button>
     <button class="nav-tab" onclick="window.open('/docs', '_blank')">Swagger UI ↗</button>
-    <button class="nav-tab" onclick="window.open('/', '_blank')">Storefront ↗</button>
+    <button class="nav-tab" onclick="window.open('/', '_blank')">Home Storefront ↗</button>
+    <button class="nav-tab" onclick="window.open('/admin', '_blank')">Admin Portal ↗</button>
   </div>
 
   <div class="header-right">
-    <button class="btn-icon" onclick="openSearch()">
-      <span>Search</span>
-      <span class="kbd">Ctrl K</span>
-    </button>
+    <button class="btn-icon" onclick="openSearch()"><span>Search</span><span class="kbd">Ctrl K</span></button>
     <button class="btn-icon" onclick="toggleTheme()" id="themeBtn">🌙 Dark</button>
     <span class="team-pill">K Sri Ramya · P Varshini · Gopi Chandar Reddy</span>
   </div>
 </header>
 
-<!-- LEARN WORKSPACE -->
 <div class="workspace" id="learnWorkspace">
   <!-- Left Sidebar -->
   <aside class="sidebar">
     <div class="sidebar-header">
-      <span>Course · 11 Lessons</span>
+      <span>Project Modules</span>
       <span id="completedCount">0 / 11</span>
     </div>
     <div class="module-list" id="moduleList"></div>
     <div class="progress-footer">
       <div class="progress-label">
-        <span>Verification Progress</span>
+        <span>Walkthrough Progress</span>
         <span id="progressPct">0%</span>
       </div>
-      <div class="progress-bar">
-        <div class="progress-fill" id="progressFill"></div>
-      </div>
+      <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
     </div>
   </aside>
 
   <!-- Center Canvas -->
   <main class="canvas-area">
-    <div class="lesson-header">
+    <div class="lesson-header anim-left" id="lessonHeader">
       <div>
         <div class="breadcrumb" id="lessonBreadcrumb">01. Architecture</div>
-        <div class="lesson-title" id="lessonTitle">System Overview</div>
-        <div class="lesson-desc" id="lessonDesc">End-to-end request lifecycle through S4 Fashions defense layers.</div>
+        <div class="lesson-title" id="lessonTitle">System Architecture</div>
+        <div class="lesson-desc" id="lessonDesc">Full-stack request flow.</div>
       </div>
       <div class="pills">
         <span class="pill" id="lessonCwe">OWASP API</span>
-        <span class="pill pass">Verified PASS</span>
+        <span class="pill pass" id="lessonStatusPill">200 OK</span>
       </div>
     </div>
 
-    <div class="metrics-row">
-      <div class="metric-card">
-        <div class="metric-label">HTTP Status</div>
-        <div class="metric-val" id="mStatus">200 OK</div>
+    <!-- Actor Banner (Attacker vs User) -->
+    <div class="actor-banner anim-pop" id="actorBanner">
+      <div class="actor-left">
+        <span id="actorIcon">🛡️</span>
+        <span id="actorLabel">LEGITIMATE USER</span>
       </div>
-      <div class="metric-card">
-        <div class="metric-label">Defense Layer</div>
-        <div class="metric-val" id="mLayer">API Gateway</div>
-      </div>
-      <div class="metric-card">
-        <div class="metric-label">Endpoint</div>
-        <div class="metric-val" id="mEndpoint">/api/v1/...</div>
-      </div>
-      <div class="metric-card">
-        <div class="metric-label">Outcome</div>
-        <div class="metric-val ok" id="mOutcome">SECURE</div>
-      </div>
+      <span class="actor-payload" id="actorPayload">GET /api/v1/products</span>
     </div>
 
+    <!-- Architecture Diagram -->
     <div class="diagram-stage">
       <div class="diagram-top">
         <div class="legend">
-          <span class="legend-item"><span class="dot" style="background:var(--green)"></span> Valid / Allowed</span>
-          <span class="legend-item"><span class="dot" style="background:var(--red)"></span> Attack / Blocked</span>
+          <span class="legend-item"><span class="dot" style="background:var(--green)"></span> Allowed / Secure</span>
+          <span class="legend-item"><span class="dot" style="background:var(--red)"></span> Attacker Blocked</span>
           <span class="legend-item"><span class="dot" style="background:var(--accent)"></span> Active Layer</span>
         </div>
         <div class="controls">
@@ -727,83 +385,82 @@
         </div>
       </div>
 
-      <svg class="arch-svg" viewBox="0 0 760 200">
-        <!-- Edges -->
-        <path id="edge-0-1" class="edge-line" d="M 110 100 L 165 100" />
-        <path id="edge-1-2" class="edge-line" d="M 275 100 L 330 100" />
-        <path id="edge-2-3" class="edge-line" d="M 440 100 L 495 100" />
-        <path id="edge-3-4" class="edge-line" d="M 605 100 L 650 100" />
+      <svg class="arch-svg" viewBox="0 0 820 175">
+        <path id="edge-0-1" class="edge-line" d="M 105 88 L 145 88" />
+        <path id="edge-1-2" class="edge-line" d="M 255 88 L 295 88" />
+        <path id="edge-2-3" class="edge-line" d="M 405 88 L 445 88" />
+        <path id="edge-3-4" class="edge-line" d="M 555 88 L 595 88" />
+        <path id="edge-4-5" class="edge-line" d="M 705 88 L 735 88" />
 
-        <!-- Node 0: Client / Attacker -->
-        <g transform="translate(10, 65)">
+        <g transform="translate(5, 53)">
           <rect id="node-0" class="node-box" width="100" height="70" />
-          <text x="50" y="30" text-anchor="middle" class="node-title">Client</text>
-          <text x="50" y="48" text-anchor="middle" class="node-sub" id="sub-0">Browser / Curl</text>
+          <text x="50" y="30" text-anchor="middle" class="node-title" id="title-0">Actor</text>
+          <text x="50" y="48" text-anchor="middle" class="node-sub" id="sub-0">User / Attacker</text>
         </g>
-
-        <!-- Node 1: Rate Limiter -->
-        <g transform="translate(165, 65)">
+        <g transform="translate(145, 53)">
           <rect id="node-1" class="node-box" width="110" height="70" />
-          <text x="55" y="30" text-anchor="middle" class="node-title">Rate Limiter</text>
-          <text x="55" y="48" text-anchor="middle" class="node-sub" id="sub-1">SlowAPI 5/min</text>
+          <text x="55" y="30" text-anchor="middle" class="node-title">Vercel CDN</text>
+          <text x="55" y="48" text-anchor="middle" class="node-sub">Home / Admin UI</text>
         </g>
-
-        <!-- Node 2: Auth & RBAC -->
-        <g transform="translate(330, 65)">
+        <g transform="translate(295, 53)">
           <rect id="node-2" class="node-box" width="110" height="70" />
-          <text x="55" y="30" text-anchor="middle" class="node-title">JWT & RBAC</text>
-          <text x="55" y="48" text-anchor="middle" class="node-sub" id="sub-2">HS256 Pinned</text>
+          <text x="55" y="30" text-anchor="middle" class="node-title">Rate Limiter</text>
+          <text x="55" y="48" text-anchor="middle" class="node-sub">SlowAPI 5/min</text>
         </g>
-
-        <!-- Node 3: Validation & ORM -->
-        <g transform="translate(495, 65)">
+        <g transform="translate(445, 53)">
           <rect id="node-3" class="node-box" width="110" height="70" />
-          <text x="55" y="30" text-anchor="middle" class="node-title">Pydantic / ORM</text>
-          <text x="55" y="48" text-anchor="middle" class="node-sub" id="sub-3">SQLAlchemy</text>
+          <text x="55" y="30" text-anchor="middle" class="node-title">JWT & RBAC</text>
+          <text x="55" y="48" text-anchor="middle" class="node-sub">HS256 + Role</text>
         </g>
-
-        <!-- Node 4: Neon PostgreSQL -->
-        <g transform="translate(650, 65)">
-          <rect id="node-4" class="node-box" width="100" height="70" />
-          <text x="50" y="30" text-anchor="middle" class="node-title">Neon DB</text>
-          <text x="50" y="48" text-anchor="middle" class="node-sub" id="sub-4">PostgreSQL</text>
+        <g transform="translate(595, 53)">
+          <rect id="node-4" class="node-box" width="110" height="70" />
+          <text x="55" y="30" text-anchor="middle" class="node-title">Pydantic / ORM</text>
+          <text x="55" y="48" text-anchor="middle" class="node-sub">DTO + SQLAlchemy</text>
+        </g>
+        <g transform="translate(735, 53)">
+          <rect id="node-5" class="node-box" width="80" height="70" />
+          <text x="40" y="30" text-anchor="middle" class="node-title">Neon DB</text>
+          <text x="40" y="48" text-anchor="middle" class="node-sub">PostgreSQL</text>
         </g>
       </svg>
 
       <div class="timeline" id="stepTimeline"></div>
     </div>
+
+    <!-- Live Screenshot Evidence -->
+    <div class="evidence-card anim-pop" id="evidenceCard">
+      <div class="evidence-header">
+        <span id="evidenceTitle">Live Verification Screenshot (Click to zoom)</span>
+        <span style="color:var(--green);">✔ Verified Output</span>
+      </div>
+      <img id="evidenceImg" class="evidence-img" src="" alt="Verification Screenshot" onclick="openLightbox(this.src)">
+    </div>
   </main>
 
   <!-- Right Inspector -->
-  <aside class="inspector">
+  <aside class="inspector anim-right" id="inspectorPanel">
     <div>
-      <span class="step-badge" id="stepBadge">Step 1 / 3 · Concept</span>
-      <h3 id="stepTitle">Request Enters FastAPI</h3>
-      <p id="stepText">Every incoming request passes through defense-in-depth middleware before touching the database.</p>
+      <span class="step-badge" id="stepBadge">Step 1 / 2</span>
+      <h3 id="stepTitle">Title</h3>
+      <p id="stepText">Explanation</p>
     </div>
 
-    <div class="callout" id="stepCallout">
-      <strong>Good to know:</strong> Neon PostgreSQL runs in AWS us-east-1 with Bcrypt ($2b$12$) password hashing.
-    </div>
+    <div class="callout" id="stepCallout"></div>
 
     <div>
-      <span class="code-label bad">Vulnerable Pattern</span>
+      <span class="code-label bad">❌ Vulnerable Pattern (Why it fails)</span>
       <div class="code-block" id="badCode"></div>
     </div>
 
     <div>
-      <span class="code-label good">S4 Fashions Secure Implementation</span>
+      <span class="code-label good" id="goodCodeLabel">✅ Corrected Secure Code</span>
       <div class="code-block" id="goodCode"></div>
+      <div class="code-explain" id="codeExplain"></div>
     </div>
 
     <div class="nav-buttons">
       <button class="btn-nav" id="prevBtn" onclick="prevStep()">← Back</button>
       <button class="btn-nav primary" id="nextBtn" onclick="nextStep()">Next →</button>
-    </div>
-
-    <div class="checklist">
-      <h4>Verified Outcomes</h4>
-      <div id="checklistItems"></div>
     </div>
   </aside>
 </div>
@@ -814,14 +471,7 @@
   <p style="color:var(--text-muted); margin-top:4px;">Live production verification against <code>https://s4fashions.vercel.app</code></p>
   <table class="score-table">
     <thead>
-      <tr>
-        <th>#</th>
-        <th>Security Mechanism</th>
-        <th>CWE / OWASP</th>
-        <th>Attack / Test Payload</th>
-        <th>Expected Safe Response</th>
-        <th>Status</th>
-      </tr>
+      <tr><th>#</th><th>Security Mechanism</th><th>CWE / OWASP</th><th>Attack / Test Payload</th><th>Expected Safe Response</th><th>Status</th></tr>
     </thead>
     <tbody>
       <tr><td>1</td><td><strong>JWT Authentication</strong></td><td>CWE-287 / API2</td><td><code>GET /api/v1/orders/1</code> (No Token)</td><td><code>401 Unauthorized</code></td><td style="color:var(--green);font-weight:700;">PASS</td></tr>
@@ -839,201 +489,239 @@
 <!-- SEARCH MODAL -->
 <div class="modal-backdrop" id="searchModal" onclick="if(event.target===this) closeSearch()">
   <div class="modal">
-    <input type="text" id="searchInput" placeholder="Search mechanisms, CWEs, or endpoints..." oninput="renderSearch()">
+    <input type="text" id="searchInput" placeholder="Search folders, mechanisms, CWEs..." oninput="renderSearch()">
     <div class="modal-results" id="searchResults"></div>
   </div>
+</div>
+
+<!-- LIGHTBOX MODAL -->
+<div class="modal-backdrop" id="lightboxModal" onclick="this.classList.remove('open')">
+  <img id="lightboxImg" class="lightbox-img" src="" alt="Zoomed Screenshot">
 </div>
 
 <script>
 const MODULES = [
   {
-    id: "arch", title: "01. Architecture", color: "#1f4e78",
+    id: "arch", title: "01. Architecture & Roles", color: "#1f4e78",
     lessons: [
       {
-        id: "overview", title: "System Overview", cwe: "Defense in Depth",
-        desc: "How S4 Fashions routes requests through 5 isolated security layers.",
+        id: "sys_arch", title: "Full-Stack Architecture", cwe: "Defense in Depth",
+        desc: "How Home, User, and Admin portals connect to FastAPI & Neon PostgreSQL.",
         steps: [
           {
-            badge: "Step 1 / 2 · Flow", title: "Client Request Enters API",
-            text: "Requests hit Vercel's serverless FastAPI gateway, passing through SlowAPI rate limiting before reaching any route handler.",
-            callout: "All endpoints are documented automatically via OpenAPI 3.0 at /docs.",
-            status: "200 OK", layer: "FastAPI Gateway", endpoint: "/api/v1/*", outcome: "SECURE", ok: true,
-            activeNodes: [0, 1, 2, 3, 4], blockedNode: null,
-            bad: "# No middleware, direct DB access\napp.get('/orders')(raw_sql_handler)",
-            good: "# Layered FastAPI dependencies\nDepends(rate_limit) -> Depends(get_current_user) -> ORM"
-          },
-          {
-            badge: "Step 2 / 2 · Storage", title: "Neon PostgreSQL & Bcrypt",
-            text: "Passwords are never stored in plaintext. Bcrypt ($2b$12$) hashes credentials, and users are partitioned into ADMIN and CUSTOMER roles.",
-            callout: "Hosted on Neon Serverless PostgreSQL (AWS us-east-1).",
-            status: "200 OK", layer: "Neon DB", endpoint: "PostgreSQL", outcome: "ENCRYPTED", ok: true,
-            activeNodes: [3, 4], blockedNode: null,
-            bad: "INSERT INTO users (password) VALUES ('admin123')",
-            good: "hashed = pwd_context.hash(password) # $2b$12$..."
+            badge: "Architecture · Layering", title: "6-Layer Request Pipeline",
+            actorType: "user", actorLabel: "LEGITIMATE USER (Storefront / Swagger)", payload: "HTTPS -> Vercel CDN -> FastAPI -> Neon DB",
+            text: "Static frontends (Home Storefront, User Login, Admin Portal) are served from Vercel CDN (public/). All API calls route to FastAPI serverless functions, passing through Rate Limiting, JWT/RBAC, Pydantic, and SQLAlchemy ORM before reaching Neon PostgreSQL.",
+            callout: "Separating static UI from the stateless REST API ensures zero server-side session state.",
+            status: "200 OK", ok: true, activeNodes: [0,1,2,3,4,5], blockedNode: null,
+            img: "/showcase/assets/fig1_3_hd.png", imgTitle: "Authorized API Response (200 OK)",
+            bad: "# Monolith with raw SQL & no middleware\napp.route('/orders')(lambda: db.execute(raw_sql))",
+            goodFile: "app/main.py",
+            good: "app.include_router(auth.router, prefix='/api/v1')\napp.include_router(orders.router, prefix='/api/v1')\napp.include_router(admin.router, prefix='/api/v1')",
+            explain: "Each router enforces its own security dependencies (JWT, RBAC, Rate Limiter) before touching PostgreSQL."
           }
-        ],
-        learn: ["5-layer defense-in-depth pipeline", "Bcrypt cost-12 password hashing", "Serverless Neon PostgreSQL isolation"]
+        ]
+      },
+      {
+        id: "portals", title: "Home, User & Admin Portals", cwe: "Role Separation",
+        desc: "Dedicated interfaces and strict privilege boundaries for Customers vs Admins.",
+        steps: [
+          {
+            badge: "Roles · Partitioning", title: "ADMIN vs CUSTOMER Roles",
+            actorType: "user", actorLabel: "ADMIN (ramya_admin) vs CUSTOMER (alice_customer)", payload: "UserRole.ADMIN | UserRole.CUSTOMER",
+            text: "The Home Storefront (/) is public for browsing products. Customers register/login to place orders. The Admin Portal (/admin) is strictly restricted to ADMIN role accounts (ramya_admin), and public admin self-registration was removed.",
+            callout: "Passwords are salted and hashed with Bcrypt ($2b$12$) in Neon PostgreSQL.",
+            status: "200 OK", ok: true, activeNodes: [0,1,3,5], blockedNode: null,
+            img: "/showcase/assets/fig2_2_hd.png", imgTitle: "Admin Login Issuing ADMIN-scoped JWT",
+            bad: "# Public admin registration endpoint exposed\n@router.post('/admin/register') -> creates ADMIN!",
+            goodFile: "app/routers/auth.py",
+            good: "new_user = User(..., role=UserRole.CUSTOMER) # Forced on self-register",
+            explain: "Self-registration hardcodes UserRole.CUSTOMER, preventing attackers from registering as ADMIN."
+          }
+        ]
       }
     ]
   },
   {
-    id: "auth", title: "02. Auth & Access", color: "#16794f",
+    id: "auth", title: "02. Auth & Access Control", color: "#16794f",
     lessons: [
       {
         id: "jwt", title: "Mech 1: JWT Authentication", cwe: "CWE-287 / API2",
-        desc: "Enforces stateless Bearer token verification on all protected endpoints.",
+        desc: "Blocks unauthenticated requests and verifies signed Bearer tokens.",
         steps: [
           {
-            badge: "Step 1 / 2 · Attack", title: "Unauthenticated Access Blocked",
-            text: "An attacker calls GET /api/v1/orders/1 without an Authorization header. FastAPI's OAuth2PasswordBearer immediately rejects it.",
-            callout: "Missing or malformed tokens never reach the database layer.",
-            status: "401 Unauthorized", layer: "JWT Middleware", endpoint: "GET /orders/1", outcome: "BLOCKED", ok: false,
-            activeNodes: [0, 1], blockedNode: 2,
-            bad: "@router.get('/orders/{id}')\ndef get_order(id: int): return db.get(id)",
-            good: "current_user: User = Depends(get_current_active_user)\n# Returns 401 if no Bearer token"
+            badge: "Step 1 / 2 · Attacker Blocked", title: "Unauthenticated Request Rejected",
+            actorType: "attacker", actorLabel: "ATTACKER (No Token)", payload: "GET /api/v1/orders/1 (No Authorization Header)",
+            text: "An unauthenticated attacker tries to fetch customer Order #1 directly. FastAPI's OAuth2PasswordBearer dependency intercepts the request and rejects it with 401 Unauthorized.",
+            callout: "Zero database queries are executed for unauthenticated requests.",
+            status: "401 Unauthorized", ok: false, activeNodes: [0,1,2], blockedNode: 3,
+            img: "/showcase/assets/fig1_1_hd.png", imgTitle: "Figure 1.1: Missing Token Blocked (401 Unauthorized)",
+            bad: "@router.get('/orders/{id}')\ndef get_order(id: int): return db.query(Order).get(id)",
+            goodFile: "app/core/security.py",
+            good: "current_user: User = Depends(get_current_active_user)",
+            explain: "get_current_active_user() extracts and verifies the Bearer JWT before the route handler runs."
           },
           {
-            badge: "Step 2 / 2 · Verified", title: "Signed JWT Grants Access",
-            text: "Alice logs in via POST /api/v1/auth/login, receives an HS256-signed JWT, and successfully retrieves her order.",
-            callout: "Tokens carry sub, username, role, and exp claims.",
-            status: "200 OK", layer: "JWT Auth", endpoint: "GET /orders/1", outcome: "AUTHORIZED", ok: true,
-            activeNodes: [0, 1, 2, 3, 4], blockedNode: null,
-            bad: "session_id = request.cookies.get('user_id') # Spoofable",
-            good: "token = create_access_token({'sub': str(user.id), 'role': user.role.value})"
+            badge: "Step 2 / 2 · User Allowed", title: "Alice Logs In & Retrieves Order",
+            actorType: "user", actorLabel: "CUSTOMER (alice_customer)", payload: "Authorization: Bearer eyJhbGciOiJIUzI1NiIs...",
+            text: "Alice authenticates via POST /api/v1/auth/login, receives a cryptographically signed HS256 JWT, and attaches it to GET /api/v1/orders/1 to receive 200 OK.",
+            callout: "JWTs expire automatically and carry sub, username, and role claims.",
+            status: "200 OK", ok: true, activeNodes: [0,1,2,3,4,5], blockedNode: null,
+            img: "/showcase/assets/fig1_2_hd.png", imgTitle: "Figure 1.2: Alice Login & JWT Issuance (200 OK)",
+            bad: "return {'user_id': user.id} # Unsigned cookie, easily forged",
+            goodFile: "app/core/security.py",
+            good: "token = create_access_token({'sub': str(user.id), 'role': user.role.value})",
+            explain: "HMAC-SHA256 signature ensures any tampering invalidates the token."
           }
-        ],
-        learn: ["Rejects missing tokens with 401", "Issues HS256 signed JWTs", "Stateless user identity extraction"]
+        ]
       },
       {
-        id: "rbac", title: "Mech 2: Role-Based Access Control", cwe: "CWE-862 / API5",
-        desc: "Strictly separates CUSTOMER and ADMIN privileges.",
+        id: "rbac", title: "Mech 2: Role-Based Access (RBAC)", cwe: "CWE-862 / API5",
+        desc: "Prevents Customers from executing Admin-only operations.",
         steps: [
           {
-            badge: "Step 1 / 2 · Attack", title: "Privilege Escalation Blocked",
-            text: "A logged-in customer attempts DELETE /api/v1/admin/products/1. The require_admin dependency inspects the role claim and blocks it.",
-            callout: "Even a valid JWT cannot access admin routes without role == 'ADMIN'.",
-            status: "403 Forbidden", layer: "RBAC Guard", endpoint: "DELETE /admin/*", outcome: "BLOCKED", ok: false,
-            activeNodes: [0, 1], blockedNode: 2,
-            bad: "@router.delete('/admin/products/{id}')\ndef delete_prod(user=Depends(get_user)): ...",
-            good: "def require_admin(user=Depends(get_current_user)):\n  if user.role != UserRole.ADMIN: raise HTTPException(403)"
+            badge: "Step 1 / 2 · Attacker Blocked", title: "Customer Blocked from Admin Delete",
+            actorType: "attacker", actorLabel: "ATTACKER (Authenticated Customer)", payload: "DELETE /api/v1/admin/products/1",
+            text: "A logged-in customer tries to delete a product from the catalog. The require_admin guard checks current_user.role != UserRole.ADMIN and blocks it with 403 Forbidden.",
+            callout: "Vertical privilege escalation is stopped at the dependency layer.",
+            status: "403 Forbidden", ok: false, activeNodes: [0,1,2], blockedNode: 3,
+            img: "/showcase/assets/fig2_1_hd.png", imgTitle: "Figure 2.1: Customer Blocked on Admin Endpoint (403 Forbidden)",
+            bad: "@router.delete('/admin/products/{id}')\ndef del_prod(user=Depends(get_current_user)): ...",
+            goodFile: "app/core/security.py",
+            good: "def require_admin(user=Depends(get_current_active_user)):\n  if user.role != UserRole.ADMIN: raise HTTPException(403)",
+            explain: "Every route in app/routers/admin.py depends on require_admin."
           },
           {
-            badge: "Step 2 / 2 · Verified", title: "Admin Authorized",
-            text: "ramya_admin logs in with ADMIN role and accesses GET /api/v1/admin/orders with 200 OK.",
-            callout: "Public admin self-registration was also removed from /admin.",
-            status: "200 OK", layer: "RBAC Guard", endpoint: "GET /admin/orders", outcome: "AUTHORIZED", ok: true,
-            activeNodes: [0, 1, 2, 3, 4], blockedNode: null,
+            badge: "Step 2 / 2 · Admin Allowed", title: "ramya_admin Accesses Admin Orders",
+            actorType: "user", actorLabel: "ADMIN (ramya_admin)", payload: "GET /api/v1/admin/orders",
+            text: "ramya_admin logs in with ADMIN role and successfully retrieves all store orders with HTTP 200 OK.",
+            callout: "Only verified ADMIN tokens pass require_admin.",
+            status: "200 OK", ok: true, activeNodes: [0,1,2,3,4,5], blockedNode: null,
+            img: "/showcase/assets/fig2_3_hd.png", imgTitle: "Figure 2.3: ramya_admin Authorized (200 OK)",
             bad: "if request.headers.get('X-Admin') == 'true': allow()",
-            good: "Depends(require_admin) # Cryptographically verified role"
+            goodFile: "app/routers/admin.py",
+            good: "@router.get('/orders', dependencies=[Depends(require_admin)])",
+            explain: "Role is read from the signed JWT and verified against the database."
           }
-        ],
-        learn: ["Blocks vertical privilege escalation", "Returns 403 Forbidden to customers", "Verified with ramya_admin"]
+        ]
       },
       {
         id: "alg", title: "Mech 8: JWT Algorithm Pinning", cwe: "CWE-347",
-        desc: "Prevents alg:none cryptographic downgrade attacks.",
+        desc: "Blocks 'alg: none' signature-stripping downgrade attacks.",
         steps: [
           {
-            badge: "Step 1 / 1 · Attack", title: "Unsigned alg:none Token Rejected",
-            text: "An attacker crafts an unsigned JWT with {'alg': 'none', 'role': 'admin'}. Pinned HS256 verification rejects it immediately.",
-            callout: "Never trust the 'alg' header sent by the client.",
-            status: "403 Forbidden", layer: "JWT Decoder", endpoint: "GET /admin/orders", outcome: "BLOCKED", ok: false,
-            activeNodes: [0, 1], blockedNode: 2,
-            bad: "jwt.decode(token, verify=False) # Accepts alg: none!",
-            good: "jwt.decode(token, SECRET_KEY, algorithms=['HS256'])"
+            badge: "Attacker Blocked", title: "Forged Unsigned Admin Token Rejected",
+            actorType: "attacker", actorLabel: "ATTACKER (Forged alg: none JWT)", payload: "Header: {'alg': 'none'}, Payload: {'role': 'admin'}",
+            text: "An attacker strips the HMAC signature and sets alg: none to forge an admin token. Our pinned decoder strictly enforces algorithms=['HS256'] and rejects it with 403 Forbidden.",
+            callout: "Never allow the JWT header to dictate the verification algorithm.",
+            status: "403 Forbidden", ok: false, activeNodes: [0,1,2], blockedNode: 3,
+            img: "/showcase/assets/fig8_1_hd.png", imgTitle: "Figure 8.1: Forged alg:none Token Rejected (403 Forbidden)",
+            bad: "jwt.decode(token, verify=False) # Accepts unsigned tokens!",
+            goodFile: "app/core/security.py",
+            good: "payload = jwt.decode(token, settings.SECRET_KEY, algorithms=[settings.ALGORITHM])",
+            explain: "Pinning algorithms=['HS256'] guarantees unsigned or downgraded tokens are rejected."
           }
-        ],
-        learn: ["Pins algorithms=['HS256']", "Neutralizes signature-stripping attacks"]
+        ]
       }
     ]
   },
   {
-    id: "input", title: "03. Input & Injection", color: "#b45309",
+    id: "input", title: "03. Input & SQLi Defense", color: "#b45309",
     lessons: [
       {
-        id: "validation", title: "Mech 3: Schema Validation", cwe: "CWE-20 / API8",
-        desc: "Pydantic enforces strict types, bounds, and formats.",
+        id: "validation", title: "Mech 3: Strict Schema Validation", cwe: "CWE-20 / API8",
+        desc: "Pydantic rejects negative quantities and malformed payloads.",
         steps: [
           {
-            badge: "Step 1 / 1 · Attack", title: "Negative Quantity Intercepted",
-            text: "Attacker submits {'quantity': -5} to checkout. Pydantic's Field(gt=0) rejects it before any business logic runs.",
-            callout: "Prevents negative-price / free-order business logic abuse.",
-            status: "422 Unprocessable", layer: "Pydantic DTO", endpoint: "POST /orders", outcome: "BLOCKED", ok: false,
-            activeNodes: [0, 1, 2], blockedNode: 3,
-            bad: "total = item.price * data['quantity'] # Negative total!",
-            good: "class OrderItem(BaseModel):\n  quantity: int = Field(..., gt=0, le=50)"
+            badge: "Attacker Blocked", title: "Negative Quantity Checkout Intercepted",
+            actorType: "attacker", actorLabel: "ATTACKER (Business Logic Abuse)", payload: "POST /api/v1/orders {'quantity': -5}",
+            text: "Attacker submits quantity: -5 to manipulate order totals. Pydantic's Field(gt=0) intercepts the payload and returns 422 Unprocessable Entity.",
+            callout: "Validation happens automatically before any database or price calculation.",
+            status: "422 Unprocessable", ok: false, activeNodes: [0,1,2,3], blockedNode: 4,
+            img: "/showcase/assets/fig3_1_hd.png", imgTitle: "Figure 3.1: Negative Quantity Blocked (422 Unprocessable Entity)",
+            bad: "total = product.price * body['quantity'] # Negative charge!",
+            goodFile: "app/schemas/dto.py",
+            good: "class OrderItemCreate(BaseModel):\n  quantity: int = Field(..., gt=0, le=50)",
+            explain: "Pydantic enforces strict integer bounds (1 to 50) on every checkout item."
           }
-        ],
-        learn: ["Enforces gt=0 on quantities", "Returns 422 Unprocessable Entity"]
+        ]
       },
       {
-        id: "sqli", title: "Mech 5: SQLi Prevention", cwe: "CWE-89 / API8",
-        desc: "Parameterized SQLAlchemy ORM queries neutralize SQL injection.",
+        id: "sqli", title: "Mech 5: SQL Injection Prevention", cwe: "CWE-89 / API8",
+        desc: "Parameterized SQLAlchemy ORM queries neutralize SQLi payloads.",
         steps: [
           {
-            badge: "Step 1 / 1 · Attack", title: "Tautology Payload Neutralized",
-            text: "Attacker sends ?search=' OR '1'='1. SQLAlchemy binds it as a literal string parameter, returning 0 matching products.",
-            callout: "User input is never concatenated into raw SQL strings.",
-            status: "200 OK (0 rows)", layer: "SQLAlchemy ORM", endpoint: "GET /products", outcome: "NEUTRALIZED", ok: true,
-            activeNodes: [0, 1, 2, 3, 4], blockedNode: null,
-            bad: "db.execute(f\"SELECT * FROM products WHERE name LIKE '%{q}%'\")",
-            good: "db.query(Product).filter(Product.name.ilike(f'%{search}%'))"
+            badge: "Attacker Neutralized", title: "Tautology Payload Treated as Literal Text",
+            actorType: "attacker", actorLabel: "ATTACKER (SQLi Tautology)", payload: "GET /api/v1/products?search=' OR '1'='1",
+            text: "Attacker injects ' OR '1'='1 into the search bar hoping to dump all database rows. SQLAlchemy binds it as a literal parameter, returning 0 matching products.",
+            callout: "Parameterized queries separate SQL structure from user-supplied data.",
+            status: "200 OK (0 rows)", ok: true, activeNodes: [0,1,2,3,4,5], blockedNode: null,
+            img: "/showcase/assets/fig5_1_hd.png", imgTitle: "Figure 5.1: SQLi Search Payload Safely Neutralized",
+            bad: "db.execute(f\"SELECT * FROM products WHERE name LIKE '%{search}%'\")",
+            goodFile: "app/routers/products.py",
+            good: "query = query.filter(Product.name.ilike(f'%{search}%'))",
+            explain: "SQLAlchemy's .ilike() compiles to a parameterized PostgreSQL ILIKE $1 query."
           }
-        ],
-        learn: ["Parameterized ORM queries", "Zero records leaked on ' OR '1'='1"]
+        ]
       }
     ]
   },
   {
-    id: "abuse", title: "04. Abuse & Faults", color: "#b42318",
+    id: "abuse", title: "04. Abuse & Fault Defense", color: "#b42318",
     lessons: [
       {
-        id: "ratelimit", title: "Mech 4: Rate Limiting", cwe: "CWE-307 / API4",
-        desc: "Sliding-window throttling against brute-force & credential stuffing.",
+        id: "ratelimit", title: "Mech 4: Sliding-Window Rate Limit", cwe: "CWE-307 / API4",
+        desc: "Throttles brute-force and credential-stuffing bursts.",
         steps: [
           {
-            badge: "Step 1 / 1 · Attack", title: "Rapid Login Burst Throttled",
-            text: "After 5 rapid login attempts within 1 minute, SlowAPI blocks further requests with HTTP 429 Too Many Requests.",
-            callout: "Protects authentication endpoints from automated password guessing.",
-            status: "429 Too Many", layer: "SlowAPI Limiter", endpoint: "POST /auth/login", outcome: "THROTTLED", ok: false,
-            activeNodes: [0], blockedNode: 1,
-            bad: "@router.post('/login')\ndef login(): ... # Unlimited guesses",
-            good: "@limiter.limit('5/minute')\ndef login(request: Request): ..."
+            badge: "Attacker Throttled", title: "Rapid Login Burst Blocked (429)",
+            actorType: "attacker", actorLabel: "ATTACKER (Brute-Force Bot)", payload: "POST /api/v1/auth/login (6+ requests in 1 min)",
+            text: "An automated script floods /auth/login with password guesses. On the 6th attempt within 60 seconds, SlowAPI blocks the IP with 429 Too Many Requests.",
+            callout: "Protects both authentication endpoints and serverless compute quota.",
+            status: "429 Too Many", ok: false, activeNodes: [0,1], blockedNode: 2,
+            img: "/showcase/assets/fig4_1_hd.png", imgTitle: "Figure 4.1: Rate Limit Triggered (429 Too Many Requests)",
+            bad: "@router.post('/login')\ndef login(creds): ... # Unlimited attempts",
+            goodFile: "app/routers/auth.py",
+            good: "@limiter.limit('5/minute')\ndef login_user(request: Request, ...):",
+            explain: "SlowAPI tracks sliding-window request counts per client IP."
           }
-        ],
-        learn: ["5 requests/minute on /auth/login", "Returns HTTP 429 Too Many Requests"]
+        ]
       },
       {
         id: "idor", title: "Mech 6: IDOR / BOLA Defense", cwe: "CWE-639 / API1",
-        desc: "Object-level ownership checks prevent cross-user data access.",
+        desc: "Enforces object-level ownership on every order lookup.",
         steps: [
           {
-            badge: "Step 1 / 1 · Attack", title: "Cross-Account Access Blocked",
-            text: "Attacker Eve logs in and requests Alice's Order #1. The server verifies order.user_id != current_user.id and returns 403 Forbidden.",
-            callout: "Authentication alone is not enough—every object lookup checks ownership.",
-            status: "403 Forbidden", layer: "Ownership Check", endpoint: "GET /orders/1", outcome: "BLOCKED", ok: false,
-            activeNodes: [0, 1, 2], blockedNode: 3,
+            badge: "Attacker Blocked", title: "Eve Blocked from Viewing Alice's Order",
+            actorType: "attacker", actorLabel: "ATTACKER (attacker_eve)", payload: "GET /api/v1/orders/1 (Belongs to Alice)",
+            text: "Authenticated attacker Eve tries to access Alice's Order #1 by guessing the ID. The server checks order.user_id != current_user.id and blocks her with 403 Forbidden.",
+            callout: "IDOR is the #1 OWASP API vulnerability (API1:2023).",
+            status: "403 Forbidden", ok: false, activeNodes: [0,1,2,3], blockedNode: 4,
+            img: "/showcase/assets/fig6_1_hd.png", imgTitle: "Figure 6.1: IDOR Attempt Blocked (403 Forbidden)",
             bad: "return db.query(Order).filter(Order.id == order_id).first()",
-            good: "if order.user_id != current_user.id and current_user.role != ADMIN:\n  raise HTTPException(403, 'Access forbidden')"
+            goodFile: "app/routers/orders.py",
+            good: "if order.user_id != current_user.id and current_user.role != UserRole.ADMIN:\n  raise HTTPException(403, 'Access forbidden: You cannot view another customer\\'s order.')",
+            explain: "Ownership is verified on every single-object endpoint."
           }
-        ],
-        learn: ["Validates order.user_id == current_user.id", "Blocks horizontal privilege escalation"]
+        ]
       },
       {
         id: "errors", title: "Mech 7: Secure Error Handling", cwe: "CWE-209 / API7",
-        desc: "Global exception handler masks stack traces and internal SQL state.",
+        desc: "Global exception handler masks stack traces and SQL state.",
         steps: [
           {
-            badge: "Step 1 / 1 · Fault", title: "Sanitized 500 JSON Response",
-            text: "Calling /api/v1/auth/security/test-error triggers a RuntimeError. The global handler logs it server-side and returns a clean JSON message.",
-            callout: "Zero Python tracebacks, file paths, or SQL fragments are exposed.",
-            status: "500 Sanitized", layer: "Global Handler", endpoint: "GET /test-error", outcome: "MASKED", ok: true,
-            activeNodes: [0, 1, 2, 3], blockedNode: null,
+            badge: "Fault Masked", title: "Sanitized 500 JSON Response",
+            actorType: "attacker", actorLabel: "ATTACKER (Fault Injection Probe)", payload: "GET /api/v1/auth/security/test-error",
+            text: "An unhandled RuntimeError is triggered. Instead of leaking Python tracebacks or DB queries, our global exception handler returns a sanitized 500 JSON message.",
+            callout: "Full diagnostics are logged securely server-side only.",
+            status: "500 Sanitized", ok: true, activeNodes: [0,1,2,3,4], blockedNode: null,
+            img: "/showcase/assets/fig7_1_hd.png", imgTitle: "Figure 7.1: Sanitized 500 Error Response (No Stack Trace)",
             bad: "except Exception as e: return {'trace': traceback.format_exc()}",
-            good: "@app.exception_handler(Exception)\nreturn JSONResponse(500, {'error': 'Internal Server Error', 'message': 'No internal state disclosed.'})"
+            goodFile: "app/middleware/error_handlers.py",
+            good: "@app.exception_handler(Exception)\nreturn JSONResponse(500, {'error': 'Internal Server Error', 'message': 'No internal state disclosed.'})",
+            explain: "Prevents attackers from mapping internal file paths or database schemas."
           }
-        ],
-        learn: ["Masks stack traces & DB schemas", "Logs diagnostics securely server-side"]
+        ]
       }
     ]
   }
@@ -1051,7 +739,7 @@ function init() {
     else if (e.key === "ArrowRight") nextStep();
     else if (e.key === "ArrowLeft") prevStep();
     else if (e.key.toLowerCase() === "r") replayStep();
-    else if (e.key === "Escape") closeSearch();
+    else if (e.key === "Escape") { closeSearch(); document.getElementById("lightboxModal").classList.remove("open"); }
   });
 }
 
@@ -1066,11 +754,9 @@ function renderSidebar() {
     modDiv.innerHTML = `<div class="module-title"><span><span class="dot" style="background:${m.color}"></span>${m.title}</span><span>${m.lessons.length}</span></div>`;
     m.lessons.forEach((l, li) => {
       const item = document.createElement("div");
-      const isActive = mi === curModIdx && li === curLesIdx;
-      const isDone = visitedLessons.has(l.id);
-      item.className = `lesson-item ${isActive ? "active" : ""}`;
+      item.className = `lesson-item ${mi === curModIdx && li === curLesIdx ? "active" : ""}`;
       item.onclick = () => loadLesson(mi, li, 0);
-      item.innerHTML = `<span>${l.title}</span><span class="lesson-check">${isDone ? "✓" : ""}</span>`;
+      item.innerHTML = `<span>${l.title}</span><span class="lesson-check">${visitedLessons.has(l.id) ? "✓" : ""}</span>`;
       modDiv.appendChild(item);
     });
     container.appendChild(modDiv);
@@ -1081,39 +767,61 @@ function renderSidebar() {
   document.getElementById("progressFill").style.width = `${pct}%`;
 }
 
+function triggerAnim(el, cls) {
+  el.classList.remove(cls);
+  void el.offsetWidth;
+  el.classList.add(cls);
+}
+
 function loadLesson(mi, li, si) {
   curModIdx = mi; curLesIdx = li; curStepIdx = si;
   const mod = MODULES[mi], les = mod.lessons[li], step = les.steps[si];
   visitedLessons.add(les.id);
   renderSidebar();
 
+  triggerAnim(document.getElementById("lessonHeader"), "anim-left");
+  triggerAnim(document.getElementById("actorBanner"), "anim-pop");
+  triggerAnim(document.getElementById("inspectorPanel"), "anim-right");
+  triggerAnim(document.getElementById("evidenceCard"), "anim-pop");
+
   document.getElementById("lessonBreadcrumb").textContent = mod.title;
   document.getElementById("lessonTitle").textContent = les.title;
   document.getElementById("lessonDesc").textContent = les.desc;
   document.getElementById("lessonCwe").textContent = les.cwe;
+  const pill = document.getElementById("lessonStatusPill");
+  pill.textContent = step.status;
+  pill.style.background = step.ok ? "var(--green-soft)" : "var(--red-soft)";
+  pill.style.color = step.ok ? "var(--green)" : "var(--red)";
 
-  document.getElementById("mStatus").textContent = step.status;
-  document.getElementById("mStatus").className = `metric-val ${step.ok ? "ok" : "err"}`;
-  document.getElementById("mLayer").textContent = step.layer;
-  document.getElementById("mEndpoint").textContent = step.endpoint;
-  document.getElementById("mOutcome").textContent = step.outcome;
-  document.getElementById("mOutcome").className = `metric-val ${step.ok ? "ok" : "err"}`;
+  // Actor Banner
+  const banner = document.getElementById("actorBanner");
+  banner.className = `actor-banner anim-pop ${step.actorType}`;
+  document.getElementById("actorIcon").textContent = step.actorType === "attacker" ? "🚨" : "🛡️";
+  document.getElementById("actorLabel").textContent = step.actorLabel;
+  document.getElementById("actorPayload").textContent = step.payload;
 
+  // Inspector
   document.getElementById("stepBadge").textContent = step.badge;
   document.getElementById("stepTitle").textContent = step.title;
   document.getElementById("stepText").textContent = step.text;
-  document.getElementById("stepCallout").innerHTML = `<strong>Good to know:</strong> ${step.callout}`;
+  document.getElementById("stepCallout").innerHTML = `<strong>Real-World Impact:</strong> ${step.callout}`;
   document.getElementById("badCode").textContent = step.bad;
+  document.getElementById("goodCodeLabel").textContent = `✅ Corrected Secure Code (${step.goodFile})`;
   document.getElementById("goodCode").textContent = step.good;
+  document.getElementById("codeExplain").textContent = step.explain;
 
-  // Update Diagram Nodes & Edges
-  for (let i = 0; i < 5; i++) {
+  // Screenshot
+  document.getElementById("evidenceImg").src = step.img;
+  document.getElementById("evidenceTitle").textContent = step.imgTitle + " (Click to zoom)";
+
+  // SVG Nodes & Edges
+  for (let i = 0; i < 6; i++) {
     const n = document.getElementById(`node-${i}`);
     n.setAttribute("class", "node-box");
     if (step.blockedNode === i) n.classList.add("blocked");
     else if (step.activeNodes.includes(i)) n.classList.add(step.ok ? "passed" : "active");
   }
-  for (let i = 0; i < 4; i++) {
+  for (let i = 0; i < 5; i++) {
     const e = document.getElementById(`edge-${i}-${i+1}`);
     e.setAttribute("class", "edge-line");
     if (step.activeNodes.includes(i) && (step.activeNodes.includes(i+1) || step.blockedNode === i+1)) {
@@ -1132,28 +840,18 @@ function loadLesson(mi, li, si) {
     tl.appendChild(b);
   });
 
-  // Checklist
-  const cl = document.getElementById("checklistItems");
-  cl.innerHTML = les.learn.map(item => `<div class="check-item done"><span>✔</span><span>${item}</span></div>`).join("");
-
   document.getElementById("prevBtn").disabled = (mi === 0 && li === 0 && si === 0);
 }
 
 function nextStep() {
   const les = MODULES[curModIdx].lessons[curLesIdx];
-  if (curStepIdx + 1 < les.steps.length) {
-    loadLesson(curModIdx, curLesIdx, curStepIdx + 1);
-  } else if (curLesIdx + 1 < MODULES[curModIdx].lessons.length) {
-    loadLesson(curModIdx, curLesIdx + 1, 0);
-  } else if (curModIdx + 1 < MODULES.length) {
-    loadLesson(curModIdx + 1, 0, 0);
-  }
+  if (curStepIdx + 1 < les.steps.length) loadLesson(curModIdx, curLesIdx, curStepIdx + 1);
+  else if (curLesIdx + 1 < MODULES[curModIdx].lessons.length) loadLesson(curModIdx, curLesIdx + 1, 0);
+  else if (curModIdx + 1 < MODULES.length) loadLesson(curModIdx + 1, 0, 0);
 }
-
 function prevStep() {
-  if (curStepIdx > 0) {
-    loadLesson(curModIdx, curLesIdx, curStepIdx - 1);
-  } else if (curLesIdx > 0) {
+  if (curStepIdx > 0) loadLesson(curModIdx, curLesIdx, curStepIdx - 1);
+  else if (curLesIdx > 0) {
     const prevL = MODULES[curModIdx].lessons[curLesIdx - 1];
     loadLesson(curModIdx, curLesIdx - 1, prevL.steps.length - 1);
   } else if (curModIdx > 0) {
@@ -1162,54 +860,43 @@ function prevStep() {
     loadLesson(curModIdx - 1, prevM.lessons.length - 1, prevL.steps.length - 1);
   }
 }
-
 function replayStep() { loadLesson(curModIdx, curLesIdx, curStepIdx); }
-
 function toggleAutoPlay() {
   const btn = document.getElementById("playBtn");
-  if (autoTimer) {
-    clearInterval(autoTimer); autoTimer = null; btn.textContent = "▶ Auto";
-  } else {
-    btn.textContent = "⏸ Pause";
-    autoTimer = setInterval(nextStep, 3200);
-  }
+  if (autoTimer) { clearInterval(autoTimer); autoTimer = null; btn.textContent = "▶ Auto"; }
+  else { btn.textContent = "⏸ Pause"; autoTimer = setInterval(nextStep, 4000); }
 }
-
 function switchMode(mode, btn) {
   document.querySelectorAll(".nav-tab").forEach(t => t.classList.remove("active"));
   btn.classList.add("active");
   document.getElementById("learnWorkspace").style.display = mode === "learn" ? "grid" : "none";
   document.getElementById("scorecardView").classList.toggle("active", mode === "scorecard");
 }
-
 function toggleTheme() {
   const root = document.documentElement;
   const isDark = root.getAttribute("data-theme") === "dark";
   root.setAttribute("data-theme", isDark ? "light" : "dark");
   document.getElementById("themeBtn").textContent = isDark ? "🌙 Dark" : "☀️ Light";
 }
-
-function openSearch() {
-  document.getElementById("searchModal").classList.add("open");
-  document.getElementById("searchInput").focus();
-  renderSearch();
-}
+function openSearch() { document.getElementById("searchModal").classList.add("open"); document.getElementById("searchInput").focus(); renderSearch(); }
 function closeSearch() { document.getElementById("searchModal").classList.remove("open"); }
 function renderSearch() {
   const q = document.getElementById("searchInput").value.toLowerCase();
   const res = document.getElementById("searchResults");
   res.innerHTML = "";
-  MODULES.forEach((m, mi) => {
-    m.lessons.forEach((l, li) => {
-      if (l.title.toLowerCase().includes(q) || l.cwe.toLowerCase().includes(q)) {
-        const div = document.createElement("div");
-        div.className = "modal-item";
-        div.innerHTML = `<span><strong>${l.title}</strong></span><span style="color:var(--text-muted);font-size:11px;">${l.cwe}</span>`;
-        div.onclick = () => { loadLesson(mi, li, 0); closeSearch(); };
-        res.appendChild(div);
-      }
-    });
-  });
+  MODULES.forEach((m, mi) => m.lessons.forEach((l, li) => {
+    if (l.title.toLowerCase().includes(q) || l.cwe.toLowerCase().includes(q)) {
+      const div = document.createElement("div");
+      div.className = "modal-item";
+      div.innerHTML = `<span><strong>${l.title}</strong></span><span style="color:var(--text-muted);font-size:11px;">${l.cwe}</span>`;
+      div.onclick = () => { loadLesson(mi, li, 0); closeSearch(); };
+      res.appendChild(div);
+    }
+  }));
+}
+function openLightbox(src) {
+  document.getElementById("lightboxImg").src = src;
+  document.getElementById("lightboxModal").classList.add("open");
 }
 
 init();
