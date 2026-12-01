@@ -258,8 +258,8 @@
     85% { left: 6%; opacity: 1; transform: scale(1); }
     100% { left: 0%; opacity: 0; transform: scale(0.85); }
   }
-  .packet.sending { animation: sendPacket 1.4s ease-in-out forwards; }
-  .packet.returning { animation: returnPacket 1.4s ease-in-out forwards; }
+  .packet.sending { animation: sendPacket 2.2s ease-in-out forwards; }
+  .packet.returning { animation: returnPacket 2.2s ease-in-out forwards; }
 
   .server-stack {
     display: flex; flex-direction: column; gap: 6px;
@@ -567,7 +567,7 @@ const MODULES = [
             text: "Static frontends (Home Storefront, User Login, Admin Portal) are served from Vercel CDN (public/). All API calls route to FastAPI serverless functions, passing through Rate Limiting, JWT/RBAC, Pydantic, and SQLAlchemy ORM before reaching Neon PostgreSQL.",
             callout: "Separating static UI from the stateless REST API ensures zero server-side session state.",
             status: "200 OK", ok: true, activeNodes: [0,1,2,3,4,5], blockedNode: null,
-            img: "/showcase/assets/fig1_3_hd.png", imgTitle: "Authorized API Response (200 OK)",
+            img: "/showcase/assets/s4_fashions_architecture.jpg", imgTitle: "S4 Fashions 6-Layer System Architecture",
             bad: "# Monolith with raw SQL & no middleware\napp.route('/orders')(lambda: db.execute(raw_sql))",
             goodFile: "app/main.py",
             good: "app.include_router(auth.router, prefix='/api/v1')\napp.include_router(orders.router, prefix='/api/v1')\napp.include_router(admin.router, prefix='/api/v1')",
@@ -938,17 +938,17 @@ function runJourneyAnimation() {
   journeyTimeouts.push(setTimeout(() => {
     guard.classList.add(step.ok ? "passed" : "blocked");
     if (step.ok) db.classList.add("passed");
-  }, 1100));
+  }, 1900));
 
   journeyTimeouts.push(setTimeout(() => {
     void resP.offsetWidth;
     resP.classList.add("returning");
-  }, 1450));
+  }, 2400));
 
   journeyTimeouts.push(setTimeout(() => {
     resp.classList.add("show", step.ok ? "ok" : "err");
     resp.textContent = `${step.status} · ${step.ok ? "Allowed safely" : "Blocked by " + step.goodFile}`;
-  }, 2600));
+  }, 4400));
 }
 function replayStep() { runJourneyAnimation(); }
 function toggleAutoPlay() {
