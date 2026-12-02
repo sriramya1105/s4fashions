@@ -90,12 +90,6 @@ def admin_register_redirect():
     return RedirectResponse(url="/admin_portal/register.html")
 
 
-@app.get("/showcase")
-def showcase_redirect():
-    """Direct route for interactive project showcase."""
-    return RedirectResponse(url="/showcase/index.html")
-
-
 # Mount Static Files for HTML/CSS/JS Storefront (Only when running locally; Vercel CDN serves public/ directly)
 import os
 STATIC_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "static")
